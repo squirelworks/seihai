@@ -30,7 +30,7 @@ Everything ran inside the Windows 10 lab VM on lab host B (a headless clone, NIC
 
 The script waits for `player` to become a `GameObject`. Then it walks the player with the arrow keys at Ato's speeds: 6 units/s along the facing, and turns of 2.5 rad/s, through `player.position` and `player.transform`. It moves the camera behind the player and sets `player.chat` on `C`. On `V` and `B` it tries to set and clear a velocity. It reports each step back with `triggerserver`, which the gserver logs as an ignored trigger. The 5.12 console log is only written when the client closes, so this was the only live view.
 
-The keys came from the host through `VBoxManage controlvm keyboardputscancode`, after a click had focused the 3D view: Up about 3 s, Left about 1 s, Up about 2 s, Right about 1 s, then `C`, then `V` and `B`.
+The keys came from the host after a click had focused the 3D view: Up about 3 s, Left about 1 s, Up about 2 s, Right about 1 s, then `C`, then `V` and `B`.
 
 ## Result: pass
 

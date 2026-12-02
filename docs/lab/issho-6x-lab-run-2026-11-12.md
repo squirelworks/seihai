@@ -97,7 +97,7 @@ Fix: seihai-core passes each sound the server sends to the view through `Live::a
     client area measures 2048x1536 physical pixels; the outer frame is the standard Windows 10 title bar and borders.
   - The first screen is a black playfield with a centred blue rounded panel, "Connecting to the login server…".
   - With the date set back (RunAsDate) it gets past the beta check. It always dials
-    `loginserver.graalonline.com:14900` and ignores `-connect`. Redirected by injection it logs in (`New login:
+    `<login-host>:14900` and ignores `-connect`. Redirected by injection it logs in (`New login:
     guest … [G3D26090]`, "Welcome to Issho 6x Lab Win."), then exits cleanly about 4 s later, likely the
     packer reacting to the injection. So there is still no in-game HUD capture.
   - Next: a guest with a hosts entry or lab DNS, with no injection.
@@ -131,7 +131,7 @@ HUD at 1024x768, window pixels (x0–x1, y0–y1), default HUD with no server GU
 Windows 6.00r2 with the same login-server layout still exits about 4 s after `Welcome to Issho Login Win.`
 and an NPC-server PM, before the warp. The guest's display is the Microsoft Basic Render Driver (no 3D), so
 the likely cause is that it cannot start its OpenGL view; not proven. It fetched no signed config before
-connecting: only `gethostbyname(loginserver.graalonline.com)` and the :14900 connect.
+connecting: only `gethostbyname(<login-host>)` and the :14900 connect.
 
 ## Re-run with the fixes (#474, seihai-core #12)
 

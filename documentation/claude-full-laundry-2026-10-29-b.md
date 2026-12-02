@@ -1,6 +1,6 @@
 # Claude Full Laundry List — addendum 2026-10-29
 
-From a live run on 2gta.home.eevul.net:14913. Level: usdarkdragonhouse2.nw.
+From a live run on `<server>:<port>`. Level: usdarkdragonhouse2.nw.
 
 ## Priority 1 — First-load warps
 
