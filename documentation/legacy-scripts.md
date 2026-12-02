@@ -1,8 +1,6 @@
 # Legacy Classic Scripting Corpus
 
-A prior analysis project produced a cleaned, catalogued, and documented extract of Classic Graal NPC scripts. The full archive was packaged on decommissioning (2026-10-28) as **Graal Scripting.zip** and placed on Google Drive under `/[Grok/[Projects/`.
-
-Direct link: https://drive.google.com/file/d/1WDbffUEHO-rwa6FcVSXYG7KfSr1SKxVu/view
+A prior analysis project produced a cleaned, catalogued, and documented extract of Classic Graal NPC scripts. The full archive was packaged on decommissioning (2026-10-28) as **Graal Scripting.zip**.
 
 ## What the archive contains
 

@@ -4,10 +4,7 @@ Seihai is a client. Anyone expanding it into the gserver or listserver space (or
 
 ## Archived local research (decommissioned 2026-10-28)
 
-A complete local research workspace containing original gserver source dumps, the Reborn 2.4.0 Phoenix binary package, a Python reference rewrite (Ash), an architecture atlas (Ember), and a 39-chapter narrative walkthrough (GServerStory) was archived when that project was decommissioned.
-
-- **Google Drive:** `/[Grok/[Projects/Graal gServers.zip`
-- **Direct link:** https://drive.google.com/file/d/1XtT0MEltbmApGG5_cL_TmR8QnvgPYsAS/view?usp=drivesdk
+A complete local research workspace containing original gserver source dumps, the Reborn 2.4.0 Phoenix binary package, a Python reference rewrite (Ash), an architecture atlas (Ember), and a 39-chapter narrative walkthrough (GServerStory) was archived when that project was decommissioned as **Graal gServers.zip**.
 
 The archive is ~27 MB and contains the primary sources for the server side of the same protocol Seihai speaks.
 
@@ -27,7 +24,7 @@ Inside the archive is **Ash**, a Python 3 rewrite of the gs2emu / Reborn protoco
 
 Ash listens on port 14812 by default and ships a complete world under `servers/ash/`. It is a practical, readable reference when implementing or debugging a server that speaks the same wire protocol as Seihai.
 
-The companion analysis repository (`squirelworks/Graal_analysis`) now also contains extracted server-side notes (lineage, protocol, algorithms) under `server-notes/` and an `ARCHIVAL.md` that points at the same Drive archive.
+The companion analysis repository (`squirelworks/Graal_analysis`) now also contains extracted server-side notes (lineage, protocol, algorithms) under `server-notes/` and an `ARCHIVAL.md` that points at the same archive.
 
 ## Protocol surface that is stable
 
@@ -35,4 +32,4 @@ The packing (`gchar` / `gshort` / `gint*`), the two-byte big-endian frame, the l
 
 ---
 
-*Added when the local server research workspace was decommissioned. The Drive archive remains the authoritative source for the original dumps and the full Ash / Ember / GServerStory materials.*
+*Added when the local server research workspace was decommissioned. The archive remains the authoritative source for the original dumps and the full Ash / Ember / GServerStory materials.*

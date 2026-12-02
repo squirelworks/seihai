@@ -81,7 +81,7 @@ A second check of the 5.00r7 row only, run on top of #291. Server: the prebuilt 
 
 No profile field had to change. The only edit is the stale login unknown, which now says GServer-v2 accepts the three empty machine fields.
 
-A login to the public `2gta.home.eevul.net:14913` (which lists `5.07` as allowed) could not be tried from the cloud: the container has no DNS or raw TCP route out, only an HTTP proxy.
+A login to the public `<server>:<port>` (which lists `5.07` as allowed) could not be tried from the cloud: the container has no DNS or raw TCP route out, only an HTTP proxy.
 
 ## Not done
 

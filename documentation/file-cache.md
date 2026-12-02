@@ -171,7 +171,7 @@ Seihai briefly asked the server for the base files it has only stand-ins for
 (`pics1.png`, the player, sprite, status and sign sheets, the pose GANIs, the
 common sounds, `arrays.dat`); the real client never does, since it ships them.
 It was taken out again the same day. What the live 2.22 server at
-`2gta.home.eevul.net:14913` showed while it was in:
+`<server>:<port>` showed while it was in:
 
 * It sent `pics1.png` (210 KB, as large-file packets), `body.png`,
   `head0.png`, `sword1.png`, `shield1.png` and the GANIs, and the level then

@@ -11,11 +11,7 @@ Seihai already has a first CLI slice of a level editor (open, list, paint, save)
 
 ## Archival test data
 
-A full experimental walker project (Ember / Avelan / tileset variants) was decommissioned 2026-10-28 and archived:
-
-- Google Drive: `/[Grok/[Projects/Graal Enigma Playerworld.zip`
-- File ID: `1Zqyp3ECN8dP-dk6jBjqfRQ728_PZzbgY`
-- Link: https://drive.google.com/file/d/1Zqyp3ECN8dP-dk6jBjqfRQ728_PZzbgY/view
+A full experimental walker project (Ember / Avelan / tileset variants) was decommissioned 2026-10-28 and archived as **Graal Enigma Playerworld.zip**.
 
 Useful pieces for editor work:
 
