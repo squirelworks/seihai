@@ -152,7 +152,9 @@ profiles. Notes on the level editor's next steps are in
 
 ## macOS builds
 
-`.github/workflows/macos.yml` builds, tests and lints the workspace on GitHub's hosted macOS 15 runners (Apple silicon and Intel), then runs `tools/launcher-smoke.sh`: the release `seihai` start window joins a loopback stand-in with 2.22, 3.04, 5.12, 6.03r7 and Graal3D, runs each client in the same process and comes back to the start window when the connection drops. It runs on demand, weekly, and on a PR that changes the launcher, the smoke or the workflow; `ci.yml` runs Linux and Windows on every PR, and the same smoke on Linux under Xvfb. The lab's Sequoia VM has no Metal device, so Mae's game window cannot open there.
+`.github/workflows/macos.yml` builds, tests and lints the workspace on GitHub's hosted macOS 15 runners (Apple silicon and Intel), then runs `tools/launcher-smoke.sh`: the release `seihai` start window joins a loopback stand-in with 2.22, 3.04, 5.12, 6.03r7 and Graal3D, runs each client in the same process and comes back to the start window when the connection drops. It runs on demand, weekly, and on a PR that changes the launcher, the smoke or the workflow; `ci.yml` builds and lints the default features, including audio, on Linux and Windows, and runs the same smoke on Linux under Xvfb. The workspace test step waits until a draft PR is ready for review.
+
+On Macs without Metal, including the lab's Sequoia VM, Mae uses the CoreGraphics fallback in the vendored minifb. The fallback was exercised with the 2.31 client in the VM ([#560](https://github.com/squirelworks/seihai/pull/560)).
 
 ## Versioning
 
