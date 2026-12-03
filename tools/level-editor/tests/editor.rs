@@ -733,3 +733,42 @@ fn cli_errors_are_clear_and_exit_non_zero() {
     assert!(versions.contains("GR-V1.05  [ready]"), "{versions}");
     assert!(versions.contains("Z3-V1.04  [ready]"), "{versions}");
 }
+
+#[test]
+fn cli_paint_and_fill_reject_extra_values_without_writing() {
+    let own = scratch("cli-extra-values");
+    std::fs::create_dir(&own).unwrap();
+    let input = own.join("input.nw");
+    let output = own.join("output.nw");
+    let original = b"GLEVNW01\nBOARD 0 0 2 0 ABAC\n";
+    std::fs::write(&input, original).unwrap();
+    let input_arg = input.to_str().unwrap();
+    let output_arg = output.to_str().unwrap();
+
+    for values in [
+        vec!["paint", input_arg, "0", "0", "1", "1", "7"],
+        vec!["fill", input_arg, "0", "0", "7"],
+    ] {
+        let mut extra = values.clone();
+        extra.extend(["99", "--out", output_arg]);
+        let rejected = run(&extra);
+        assert!(!rejected.status.success(), "{extra:?}");
+        assert!(text(&rejected.stderr).contains("argument: 99"));
+        assert!(!output.exists());
+
+        let mut in_place = values.clone();
+        in_place.extend(["99", "--in-place"]);
+        assert!(!run(&in_place).status.success());
+        assert_eq!(std::fs::read(&input).unwrap(), original);
+
+        let mut valid = values;
+        valid.extend(["--out", output_arg]);
+        let written = run(&valid);
+        assert!(written.status.success(), "{}", text(&written.stderr));
+        assert_eq!(Document::open(&output).unwrap().tile(0, 0), Some(7));
+        assert_eq!(std::fs::read(&input).unwrap(), original);
+        std::fs::remove_file(&output).unwrap();
+    }
+    std::fs::remove_file(&input).unwrap();
+    std::fs::remove_dir(&own).unwrap();
+}

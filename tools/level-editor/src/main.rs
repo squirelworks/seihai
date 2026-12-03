@@ -209,6 +209,9 @@ fn main() {
                     )
                 })
                 .collect();
+            if let Some(extra) = pos.next() {
+                fail(format!("unexpected paint argument: {extra}"));
+            }
             let out = target(&a, file);
             let mut doc = open(file, a.profile);
             let (x, y, w, h, tile) = (
@@ -244,6 +247,9 @@ fn main() {
                     )
                 })
                 .collect();
+            if let Some(extra) = pos.next() {
+                fail(format!("unexpected fill argument: {extra}"));
+            }
             let out = target(&a, file);
             let mut doc = open(file, a.profile);
             let (x, y, tile) = (nums[0] as usize, nums[1] as usize, nums[2]);
