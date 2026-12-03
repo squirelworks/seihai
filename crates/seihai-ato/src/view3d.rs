@@ -824,6 +824,52 @@ mod tests {
     }
 
     #[test]
+    fn authored_doorway_exposes_the_rear_wall_only_through_the_opening() {
+        let mut world = World3d {
+            camera: Some(Transform {
+                position: [0.0, 0.0, 0.0],
+                axis: [0.0, 0.0, 1.0],
+                angle: 0.0,
+            }),
+            sun: Some(([0.0, -1.0, 0.0], [0.0; 4], [1.0; 4])),
+            ..World3d::default()
+        };
+        let front = [220, 40, 40];
+        let rear = [40, 180, 120];
+        let panel = |world: &mut World3d, id, name: &str, left, right, y, colour| {
+            let vertices = [
+                [left, y, -2.0],
+                [right, y, -2.0],
+                [right, y, 2.0],
+                [left, y, 2.0],
+            ];
+            let model = write::mesh(name, &vertices, &[[0, 1, 2], [0, 2, 3]], colour);
+            world.shape_file(name, Some(&model));
+            world.object(
+                id,
+                Some(name.as_bytes()),
+                Some(Transform {
+                    position: [0.0, 0.0, 0.0],
+                    axis: [0.0, 0.0, 1.0],
+                    angle: 0.0,
+                }),
+            );
+        };
+        panel(&mut world, 1, "left.3ds", -3.0, -0.75, 4.0, front);
+        panel(&mut world, 2, "right.3ds", 0.75, 3.0, 4.0, front);
+        panel(&mut world, 3, "back.3ds", -4.0, 4.0, 8.0, rear);
+
+        let open = draw(&world, 160, 120);
+        assert_eq!(pixel(&open, 60, 61), [220, 40, 40, 255]);
+        assert_eq!(pixel(&open, 80, 61), [40, 180, 120, 255]);
+        assert_eq!(pixel(&open, 100, 61), [220, 40, 40, 255]);
+
+        panel(&mut world, 4, "door.3ds", -0.75, 0.75, 4.0, front);
+        let closed = draw(&world, 160, 120);
+        assert_eq!(pixel(&closed, 80, 61), [220, 40, 40, 255]);
+    }
+
+    #[test]
     fn a_shape_not_yet_in_is_not_drawn() {
         let mut w = world();
         w.models.clear();
